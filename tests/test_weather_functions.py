@@ -1,7 +1,5 @@
 """Test MtnPowder weather utility functions."""
 
-import pytest
-
 from custom_components.mtnpowder.weather import _direction_to_bearing, _map_condition
 
 

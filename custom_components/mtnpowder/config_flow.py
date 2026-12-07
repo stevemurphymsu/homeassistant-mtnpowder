@@ -10,7 +10,7 @@ from homeassistant import config_entries
 from homeassistant.helpers import config_validation as cv
 
 from . import MtnPowderCoordinator
-from .const import DEFAULT_NAME, DOMAIN
+from .const import DOMAIN
 
 
 class MtnPowderFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):

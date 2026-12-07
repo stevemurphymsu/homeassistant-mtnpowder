@@ -57,7 +57,7 @@ class MtnPowderCoordinator(DataUpdateCoordinator):
                 if resp.status != 200:
                     _LOGGER.error("HEAD request failed: %s", resp.status)
                     self._no_updates_today += 1
-                    return self._last_data
+                    return self._with_stats(self._last_data)
                 etag = resp.headers.get("ETag")
                 last_modified = resp.headers.get("Last-Modified")
                 if (etag and etag == self._last_etag) or (
@@ -65,13 +65,13 @@ class MtnPowderCoordinator(DataUpdateCoordinator):
                 ):
                     _LOGGER.debug("Data not changed, using cached data")
                     self._no_updates_today += 1
-                    return self._last_data
+                    return self._with_stats(self._last_data)
         except asyncio.CancelledError:
             raise
         except aiohttp.ClientError as err:
             _LOGGER.error("Error in HEAD request: %s", err)
             self._no_updates_today += 1
-            return self._last_data
+            return self._with_stats(self._last_data)
 
         # Data has changed or first fetch, do full GET
         self._updates_today += 1
@@ -90,32 +90,32 @@ class MtnPowderCoordinator(DataUpdateCoordinator):
             raise
         except aiohttp.ClientError as err:
             _LOGGER.error("Error fetching feed: %s", err)
-            return self._last_data
+            return self._with_stats(self._last_data)
 
         try:
             data = json.loads(text)
         except json.JSONDecodeError as err:
             _LOGGER.error("Error parsing JSON: %s", err)
-            return self._last_data
+            return self._with_stats(self._last_data)
 
-        # Process data to create dict of mountain -> resort data
-        # mountains = self.config_entry.data.get("mountains", [])
+        return self._with_stats(data)
+
+    def _with_stats(self, data):
+        """Return and cache feed data with current update statistics."""
+        if data is None:
+            return None
 
         stats = {
             "updates_today": self._updates_today,
             "no_updates_today": self._no_updates_today,
         }
-
-        # for resort in data.get("Resorts", []):
-        #   name = resort.get("Name")
-        #   if name and name in mountains:
-        #        resort_copy = resort.copy()
-        #        resort_copy["stats"] = stats
-        #        result[name] = resort_copy
-
-        # Cache the result
-        self._last_data = data
-        return data
+        self._last_data = {
+            **data,
+            "Resorts": [
+                {**resort, "stats": stats} for resort in data.get("Resorts", [])
+            ],
+        }
+        return self._last_data
 
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:

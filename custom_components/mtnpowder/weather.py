@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timedelta, time
+from datetime import datetime, timedelta
 
-from homeassistant.components.weather import WeatherEntity, WeatherEntityFeature
+from homeassistant.components.weather import WeatherEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import UnitOfPressure, UnitOfSpeed, UnitOfTemperature
 from homeassistant.core import HomeAssistant
@@ -78,7 +78,7 @@ async def async_setup_entry(
             # Areas: Base, MidMountain, Summit
             resort = [
                 item
-                for item in self.coordinator.data["Resorts"]
+                for item in coordinator.data["Resorts"]
                 if item["Name"] == mountain
             ][0]
             areas = resort.get("CurrentConditions", [])

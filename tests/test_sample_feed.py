@@ -1,8 +1,5 @@
 """Test sample feed data."""
 
-import pytest
-
-
 def test_sample_feed_loading(sample_feed):
     """Test that sample feed can be loaded and has expected structure."""
     assert sample_feed is not None
