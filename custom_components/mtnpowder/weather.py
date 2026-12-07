@@ -76,11 +76,9 @@ async def async_setup_entry(
         weather_entities = []
         for mountain in mountains:
             # Areas: Base, MidMountain, Summit
-            resort = [
-                item
-                for item in coordinator.data["Resorts"]
-                if item["Name"] == mountain
-            ][0]
+            resort = next(
+                item for item in coordinator.data["Resorts"] if item["Name"] == mountain
+            )
             areas = resort.get("CurrentConditions", [])
             for area in areas:
                 weather_entities.append(MtnPowderWeather(coordinator, mountain, area))
@@ -109,11 +107,11 @@ class MtnPowderWeather(CoordinatorEntity, WeatherEntity):
     @property
     def native_temperature(self):
         """Return the temperature."""
-        resort = [
+        resort = next(
             item
             for item in self.coordinator.data["Resorts"]
             if item["Name"] == self._mountain
-        ][0]
+        )
         if resort:
             current_conditions = resort.get("CurrentConditions", {})
             area_data = current_conditions.get(self._area)
@@ -134,11 +132,11 @@ class MtnPowderWeather(CoordinatorEntity, WeatherEntity):
     @property
     def humidity(self):
         """Return the humidity."""
-        resort = [
+        resort = next(
             item
             for item in self.coordinator.data["Resorts"]
             if item["Name"] == self._mountain
-        ][0]
+        )
         if resort:
             current_conditions = resort.get("CurrentConditions", {})
             area_data = current_conditions.get(self._area)
@@ -154,11 +152,11 @@ class MtnPowderWeather(CoordinatorEntity, WeatherEntity):
     @property
     def native_wind_speed(self):
         """Return the wind speed."""
-        resort = [
+        resort = next(
             item
             for item in self.coordinator.data["Resorts"]
             if item["Name"] == self._mountain
-        ][0]
+        )
         if resort:
             current_conditions = resort.get("CurrentConditions", {})
             area_data = current_conditions.get(self._area)
@@ -179,11 +177,11 @@ class MtnPowderWeather(CoordinatorEntity, WeatherEntity):
     @property
     def wind_bearing(self):
         """Return the wind bearing."""
-        resort = [
+        resort = next(
             item
             for item in self.coordinator.data["Resorts"]
             if item["Name"] == self._mountain
-        ][0]
+        )
         if resort:
             current_conditions = resort.get("CurrentConditions", {})
             area_data = current_conditions.get(self._area)
@@ -196,11 +194,11 @@ class MtnPowderWeather(CoordinatorEntity, WeatherEntity):
     @property
     def native_pressure(self):
         """Return the pressure."""
-        resort = [
+        resort = next(
             item
             for item in self.coordinator.data["Resorts"]
             if item["Name"] == self._mountain
-        ][0]
+        )
         if resort:
             current_conditions = resort.get("CurrentConditions", {})
             area_data = current_conditions.get(self._area)
@@ -221,11 +219,11 @@ class MtnPowderWeather(CoordinatorEntity, WeatherEntity):
     @property
     def condition(self):
         """Return the weather condition."""
-        resort = [
+        resort = next(
             item
             for item in self.coordinator.data["Resorts"]
             if item["Name"] == self._mountain
-        ][0]
+        )
         if resort:
             current_conditions = resort.get("CurrentConditions", {})
             area_data = current_conditions.get(self._area)
@@ -238,11 +236,11 @@ class MtnPowderWeather(CoordinatorEntity, WeatherEntity):
     @property
     def forecast(self):
         """Return the forecast."""
-        resort = [
+        resort = next(
             item
             for item in self.coordinator.data["Resorts"]
             if item["Name"] == self._mountain
-        ][0]
+        )
         if not resort:
             return None
         forecast_data = resort.get("Forecast", {})
@@ -325,11 +323,11 @@ class MtnPowderWeather(CoordinatorEntity, WeatherEntity):
 
     def _handle_coordinator_update(self) -> None:
         """Handle coordinator update."""
-        resort = [
+        resort = next(
             item
             for item in self.coordinator.data["Resorts"]
             if item["Name"] == self._mountain
-        ][0]
+        )
         if resort:
             current_conditions = resort.get("CurrentConditions", {})
             area_data = current_conditions.get(self._area)

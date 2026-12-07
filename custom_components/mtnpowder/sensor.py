@@ -94,9 +94,9 @@ async def async_setup_entry(
                 )
 
             # MountainAreas sensors
-            resort_data = [
+            resort_data = next(
                 item for item in coordinator.data["Resorts"] if item["Name"] == mountain
-            ][0]
+            )
             mountain_areas = resort_data.get("MountainAreas", [])
             for area in mountain_areas:
                 sensors.append(
@@ -226,11 +226,11 @@ class MtnPowderSensor(CoordinatorEntity, SensorEntity, RestoreEntity):
         self._handle_coordinator_update()
 
     def _handle_coordinator_update(self) -> None:
-        resort = [
+        resort = next(
             item
             for item in self.coordinator.data["Resorts"]
             if item["Name"] == self._mountain
-        ][0]
+        )
         if not resort:
             self._state = None
         else:
@@ -296,10 +296,15 @@ class MtnPowderSensor(CoordinatorEntity, SensorEntity, RestoreEntity):
                 area_name = self._sensor_type[1]
                 lift_name = self._sensor_type[2]
                 mountain_areas = resort.get("MountainAreas", [])
-                area = next((areas for areas in mountain_areas if areas["Name"] == area_name), None)
+                area = next(
+                    (areas for areas in mountain_areas if areas["Name"] == area_name),
+                    None,
+                )
                 if area:
                     lifts = area.get("Lifts", [])
-                    lift = next((lift for lift in lifts if lift["Name"] == lift_name), None)
+                    lift = next(
+                        (lift for lift in lifts if lift["Name"] == lift_name), None
+                    )
                     if lift:
                         value = lift.get("StatusEnglish", "unknown")
                         if isinstance(value, str) and len(value) > 255:
