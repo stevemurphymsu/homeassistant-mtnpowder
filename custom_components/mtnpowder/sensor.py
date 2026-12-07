@@ -296,10 +296,10 @@ class MtnPowderSensor(CoordinatorEntity, SensorEntity, RestoreEntity):
                 area_name = self._sensor_type[1]
                 lift_name = self._sensor_type[2]
                 mountain_areas = resort.get("MountainAreas", [])
-                area = next((a for a in mountain_areas if a["Name"] == area_name), None)
+                area = next((areas for areas in mountain_areas if areas["Name"] == area_name), None)
                 if area:
                     lifts = area.get("Lifts", [])
-                    lift = next((l for l in lifts if l["Name"] == lift_name), None)
+                    lift = next((lift for lift in lifts if lift["Name"] == lift_name), None)
                     if lift:
                         value = lift.get("StatusEnglish", "unknown")
                         if isinstance(value, str) and len(value) > 255:
