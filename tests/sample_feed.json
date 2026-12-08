@@ -2,65 +2,748 @@
     "LastUpdate": "2025-11-24T15:42:20-0700",
     "Resorts": [
         {
-            "Name": "Stratton",
-            "LastUpdate": "2025-11-24T17:42:17-0500",
-            "OperatingStatus": "Closed",
-            "SnowReport": {
-                "LastUpdate": "2025-11-24T15:22:44-0500",
-                "BaseConditions": "--",
-                "Report": "Test report",
-                "OpenTerrainAcres": "0",
-                "TotalTerrainAcres": "670",
-                "SeasonTotalIn": "14",
-                "SeasonTotalCm": "36",
-                "GroomingActive": "false",
-                "SnowMakingActive": "false"
+            "CurrentConditions": {
+                "Base": {
+                    "Conditions": "clear",
+                    "Default": "false",
+                    "DewPointC": "--",
+                    "DewPointF": "--",
+                    "FeedSavedTime": "2025-11-24T15:42:20-0700",
+                    "Humidity": 60,
+                    "Icon": "--",
+                    "IconFA": {
+                        "Name": "Sample",
+                        "Style": "--"
+                    },
+                    "Name": "Base",
+                    "PressureIN": "29.91",
+                    "PressureMB": "1013",
+                    "Skies": "Clear",
+                    "TemperatureC": "5",
+                    "TemperatureF": "41",
+                    "TemperatureHighC": "--",
+                    "TemperatureHighF": "--",
+                    "TemperatureLowC": "--",
+                    "TemperatureLowF": "--",
+                    "UvIndex": "--",
+                    "WindChillC": "--",
+                    "WindChillF": "--",
+                    "WindDirection": "N",
+                    "WindGustsKph": 15,
+                    "WindGustsMph": 9,
+                    "WindStrengthKph": 10,
+                    "WindStrengthMph": 6
+                },
+                "MidMountain": {
+                    "Conditions": "clear",
+                    "Default": "false",
+                    "DewPointC": "--",
+                    "DewPointF": "--",
+                    "FeedSavedTime": "2025-11-24T15:42:20-0700",
+                    "Humidity": 60,
+                    "Icon": "--",
+                    "IconFA": {
+                        "Name": "Sample",
+                        "Style": "--"
+                    },
+                    "Name": "MidMountain",
+                    "PressureIN": "29.91",
+                    "PressureMB": "1013",
+                    "Skies": "Clear",
+                    "TemperatureC": "5",
+                    "TemperatureF": "41",
+                    "TemperatureHighC": "--",
+                    "TemperatureHighF": "--",
+                    "TemperatureLowC": "--",
+                    "TemperatureLowF": "--",
+                    "UvIndex": "--",
+                    "WindChillC": "--",
+                    "WindChillF": "--",
+                    "WindDirection": "N",
+                    "WindGustsKph": 15,
+                    "WindGustsMph": 9,
+                    "WindStrengthKph": 10,
+                    "WindStrengthMph": 6
+                },
+                "Station4": {
+                    "Conditions": "clear",
+                    "Default": "false",
+                    "DewPointC": "0",
+                    "DewPointF": "0",
+                    "FeedSavedTime": "2025-11-24T15:42:20-0700",
+                    "Humidity": 60,
+                    "Icon": "--",
+                    "IconFA": {
+                        "Name": "Sample",
+                        "Style": "--"
+                    },
+                    "Name": "Station4",
+                    "PressureIN": "29.91",
+                    "PressureMB": "1013",
+                    "Skies": "Clear",
+                    "TemperatureC": "5",
+                    "TemperatureF": "41",
+                    "TemperatureHighC": "0",
+                    "TemperatureHighF": "0",
+                    "TemperatureLowC": "0",
+                    "TemperatureLowF": "0",
+                    "UvIndex": "--",
+                    "WindChillC": "0",
+                    "WindChillF": "0",
+                    "WindDirection": "N",
+                    "WindGustsKph": 15,
+                    "WindGustsMph": 9,
+                    "WindStrengthKph": 10,
+                    "WindStrengthMph": 6
+                },
+                "Station5": {
+                    "Conditions": "clear",
+                    "Default": "false",
+                    "DewPointC": "0",
+                    "DewPointF": "0",
+                    "FeedSavedTime": "2025-11-24T15:42:20-0700",
+                    "Humidity": 60,
+                    "Icon": "--",
+                    "IconFA": {
+                        "Name": "Sample",
+                        "Style": "--"
+                    },
+                    "Name": "Station5",
+                    "PressureIN": "29.91",
+                    "PressureMB": "1013",
+                    "Skies": "Clear",
+                    "TemperatureC": "5",
+                    "TemperatureF": "41",
+                    "TemperatureHighC": "0",
+                    "TemperatureHighF": "0",
+                    "TemperatureLowC": "0",
+                    "TemperatureLowF": "0",
+                    "UvIndex": "--",
+                    "WindChillC": "0",
+                    "WindChillF": "0",
+                    "WindDirection": "N",
+                    "WindGustsKph": 15,
+                    "WindGustsMph": 9,
+                    "WindStrengthKph": 10,
+                    "WindStrengthMph": 6
+                },
+                "Station6": {
+                    "Conditions": "clear",
+                    "Default": "false",
+                    "DewPointC": "0",
+                    "DewPointF": "0",
+                    "FeedSavedTime": "2025-11-24T15:42:20-0700",
+                    "Humidity": 60,
+                    "Icon": "--",
+                    "IconFA": {
+                        "Name": "Sample",
+                        "Style": "--"
+                    },
+                    "Name": "Station6",
+                    "PressureIN": "29.91",
+                    "PressureMB": "1013",
+                    "Skies": "Clear",
+                    "TemperatureC": "5",
+                    "TemperatureF": "41",
+                    "TemperatureHighC": "0",
+                    "TemperatureHighF": "0",
+                    "TemperatureLowC": "0",
+                    "TemperatureLowF": "0",
+                    "UvIndex": "--",
+                    "WindChillC": "0",
+                    "WindChillF": "0",
+                    "WindDirection": "N",
+                    "WindGustsKph": 15,
+                    "WindGustsMph": 9,
+                    "WindStrengthKph": 10,
+                    "WindStrengthMph": 6
+                },
+                "Station7": {
+                    "Conditions": "clear",
+                    "Default": "false",
+                    "DewPointC": "--",
+                    "DewPointF": "--",
+                    "FeedSavedTime": "2025-11-24T15:42:20-0700",
+                    "Humidity": 60,
+                    "Icon": "--",
+                    "IconFA": {
+                        "Name": "Sample",
+                        "Style": "--"
+                    },
+                    "Name": "Station7",
+                    "PressureIN": "29.91",
+                    "PressureMB": "1013",
+                    "Skies": "Clear",
+                    "TemperatureC": "5",
+                    "TemperatureF": "41",
+                    "TemperatureHighC": "0",
+                    "TemperatureHighF": "0",
+                    "TemperatureLowC": "0",
+                    "TemperatureLowF": "0",
+                    "UvIndex": "--",
+                    "WindChillC": "0",
+                    "WindChillF": "0",
+                    "WindDirection": "N",
+                    "WindGustsKph": 15,
+                    "WindGustsMph": 9,
+                    "WindStrengthKph": 10,
+                    "WindStrengthMph": 6
+                },
+                "Summit": {
+                    "Conditions": "clear",
+                    "Default": "false",
+                    "DewPointC": "--",
+                    "DewPointF": "--",
+                    "FeedSavedTime": "2025-11-24T15:42:20-0700",
+                    "Humidity": 60,
+                    "Icon": "--",
+                    "IconFA": {
+                        "Name": "Sample",
+                        "Style": "--"
+                    },
+                    "Name": "Summit",
+                    "PressureIN": "29.91",
+                    "PressureMB": "1013",
+                    "Skies": "Clear",
+                    "TemperatureC": "5",
+                    "TemperatureF": "41",
+                    "TemperatureHighC": "--",
+                    "TemperatureHighF": "--",
+                    "TemperatureLowC": "--",
+                    "TemperatureLowF": "--",
+                    "UvIndex": "--",
+                    "WindChillC": "--",
+                    "WindChillF": "--",
+                    "WindDirection": "N",
+                    "WindGustsKph": 15,
+                    "WindGustsMph": 9,
+                    "WindStrengthKph": 10,
+                    "WindStrengthMph": 6
+                }
+            },
+            "DigitalSignage": "--",
+            "Forecast": {
+                "DayComments": "Sample text",
+                "FeedSavedTime": "2025-11-24T15:42:20-0700",
+                "FiveDay": {
+                    "avewind": {
+                        "dir": "--",
+                        "kph": "--",
+                        "mph": "--"
+                    },
+                    "conditions": "sunny",
+                    "date": "2025-11-29",
+                    "forecasted_snow_cm": "0",
+                    "forecasted_snow_day_cm": "0",
+                    "forecasted_snow_day_in": "0",
+                    "forecasted_snow_in": "0",
+                    "forecasted_snow_night_cm": "0",
+                    "forecasted_snow_night_in": "0",
+                    "icon": "--",
+                    "icon_fa": {
+                        "name": "--",
+                        "style": "--"
+                    },
+                    "skies": "--",
+                    "temp_high_c": "-3",
+                    "temp_high_f": "24",
+                    "temp_low_c": "-8",
+                    "temp_low_f": "14"
+                },
+                "ForecastedSnowCm": "--",
+                "ForecastedSnowIn": "--",
+                "FourDay": {
+                    "avewind": {
+                        "dir": "--",
+                        "kph": "--",
+                        "mph": "--"
+                    },
+                    "conditions": "sunny",
+                    "date": "2025-11-28",
+                    "forecasted_snow_cm": "0",
+                    "forecasted_snow_day_cm": "0",
+                    "forecasted_snow_day_in": "0",
+                    "forecasted_snow_in": "0",
+                    "forecasted_snow_night_cm": "0",
+                    "forecasted_snow_night_in": "0",
+                    "icon": "--",
+                    "icon_fa": {
+                        "name": "--",
+                        "style": "--"
+                    },
+                    "skies": "--",
+                    "temp_high_c": "-4",
+                    "temp_high_f": "23",
+                    "temp_low_c": "-9",
+                    "temp_low_f": "13"
+                },
+                "NightComments": "Sample text",
+                "OneDay": {
+                    "avewind": {
+                        "dir": "--",
+                        "kph": "--",
+                        "mph": "--"
+                    },
+                    "conditions": "sunny",
+                    "date": "2025-11-25",
+                    "forecasted_snow_cm": "0",
+                    "forecasted_snow_day_cm": "--",
+                    "forecasted_snow_day_in": "0",
+                    "forecasted_snow_in": "0",
+                    "forecasted_snow_night_cm": "0",
+                    "forecasted_snow_night_in": "0",
+                    "icon": "--",
+                    "icon_fa": {
+                        "name": "--",
+                        "style": "--"
+                    },
+                    "skies": "--",
+                    "temp_high_c": "-7",
+                    "temp_high_f": "20",
+                    "temp_low_c": "-12",
+                    "temp_low_f": "10"
+                },
+                "TempHighC": "--",
+                "TempHighF": "--",
+                "TempHigh_c": "--",
+                "TempLowC": "--",
+                "TempLowF": "--",
+                "ThreeDay": {
+                    "avewind": {
+                        "dir": "--",
+                        "kph": "--",
+                        "mph": "--"
+                    },
+                    "conditions": "sunny",
+                    "date": "2025-11-27",
+                    "forecasted_snow_cm": "0",
+                    "forecasted_snow_day_cm": "0",
+                    "forecasted_snow_day_in": "0",
+                    "forecasted_snow_in": "0",
+                    "forecasted_snow_night_cm": "0",
+                    "forecasted_snow_night_in": "0",
+                    "icon": "--",
+                    "icon_fa": {
+                        "name": "--",
+                        "style": "--"
+                    },
+                    "skies": "--",
+                    "temp_high_c": "-5",
+                    "temp_high_f": "22",
+                    "temp_low_c": "-10",
+                    "temp_low_f": "12"
+                },
+                "TwoDay": {
+                    "avewind": {
+                        "dir": "--",
+                        "kph": "--",
+                        "mph": "--"
+                    },
+                    "conditions": "sunny",
+                    "date": "2025-11-26",
+                    "forecasted_snow_cm": "0",
+                    "forecasted_snow_day_cm": "0",
+                    "forecasted_snow_day_in": "0",
+                    "forecasted_snow_in": "0",
+                    "forecasted_snow_night_cm": "0",
+                    "forecasted_snow_night_in": "0",
+                    "icon": "--",
+                    "icon_fa": {
+                        "name": "--",
+                        "style": "--"
+                    },
+                    "skies": "--",
+                    "temp_high_c": "-6",
+                    "temp_high_f": "21",
+                    "temp_low_c": "-11",
+                    "temp_low_f": "11"
+                }
+            },
+            "GettingHere": "--",
+            "LastUpdate": "2025-11-24T15:42:20-0700",
+            "LayoutOptions": {
+                "AdditionalResources": [
+                    {
+                        "Title": "Sample",
+                        "Url": "https://example.invalid"
+                    }
+                ],
+                "Disclaimer": "Sample text",
+                "Maps": [
+                    {
+                        "MapType": "--",
+                        "MapUrl": "https://example.invalid",
+                        "ThumbnailUrl": "https://example.invalid",
+                        "Title": "Sample"
+                    }
+                ],
+                "PrimaryWeather": "--",
+                "SecondaryWeather": [
+                    "--"
+                ],
+                "SnowfallChart": "--",
+                "Weather": [
+                    "--"
+                ],
+                "soldOut": "--"
             },
             "MountainAreas": [
                 {
+                    "Activities": [
+                        {
+                            "Hours": {
+                                "Friday": {
+                                    "Close": "9:00 AM",
+                                    "Open": "9:00 AM"
+                                },
+                                "Monday": {
+                                    "Close": "9:00 AM",
+                                    "Open": "9:00 AM"
+                                },
+                                "Saturday": {
+                                    "Close": "9:00 AM",
+                                    "Open": "9:00 AM"
+                                },
+                                "Sunday": {
+                                    "Close": "9:00 AM",
+                                    "Open": "9:00 AM"
+                                },
+                                "Thursday": {
+                                    "Close": "9:00 AM",
+                                    "Open": "9:00 AM"
+                                },
+                                "Tuesday": {
+                                    "Close": "9:00 AM",
+                                    "Open": "9:00 AM"
+                                },
+                                "Wednesday": {
+                                    "Close": "9:00 AM",
+                                    "Open": "9:00 AM"
+                                }
+                            },
+                            "Id": 0,
+                            "LinkUrl": "https://example.invalid",
+                            "Name": "Test Activity",
+                            "Status": "Open",
+                            "StatusEnglish": "open",
+                            "UpdateDate": "2025-11-24T15:42:20-0700"
+                        }
+                    ],
+                    "Id": 0,
+                    "LastUpdate": "2025-11-24T15:42:20-0700",
+                    "Lifts": [
+                        {
+                            "FirstTracks": "false",
+                            "Hours": {
+                                "Friday": {
+                                    "Close": "9:00 AM",
+                                    "Open": "9:00 AM"
+                                },
+                                "Monday": {
+                                    "Close": "9:00 AM",
+                                    "Open": "9:00 AM"
+                                },
+                                "Saturday": {
+                                    "Close": "9:00 AM",
+                                    "Open": "9:00 AM"
+                                },
+                                "Sunday": {
+                                    "Close": "9:00 AM",
+                                    "Open": "9:00 AM"
+                                },
+                                "Thursday": {
+                                    "Close": "9:00 AM",
+                                    "Open": "9:00 AM"
+                                },
+                                "Tuesday": {
+                                    "Close": "9:00 AM",
+                                    "Open": "9:00 AM"
+                                },
+                                "Wednesday": {
+                                    "Close": "9:00 AM",
+                                    "Open": "9:00 AM"
+                                }
+                            },
+                            "Id": 0,
+                            "LiftIcon": "--",
+                            "LiftType": "--",
+                            "MountainAreaName": "Test Area",
+                            "Name": "Test Lift",
+                            "NightHours": "--",
+                            "Status": "Open",
+                            "StatusEnglish": "open",
+                            "StatusId": 0,
+                            "UpdateDate": "2025-11-24T15:42:20-0700",
+                            "WaitTime": 0,
+                            "WaitTimeStatus": 0,
+                            "WaitTimeString": "--"
+                        }
+                    ],
                     "Name": "Test Area",
                     "OpenTrailsCount": 5,
                     "TotalTrailsCount": 10,
                     "Trails": [
                         {
+                            "Difficulty": "Easy",
+                            "Glades": "--",
+                            "Grooming": "--",
+                            "Id": 0,
+                            "Moguls": "--",
+                            "MountainAreaName": "Test Area",
                             "Name": "Test Trail",
+                            "NightSkiing": "--",
+                            "Nordic": "--",
+                            "RunOfTheDay": "--",
+                            "SnowMaking": "--",
+                            "Status": "Open",
                             "StatusEnglish": "open",
-                            "Difficulty": "Easy"
-                        }
-                    ],
-                    "Lifts": [
-                        {
-                            "Name": "Test Lift",
-                            "StatusEnglish": "closed"
-                        }
-                    ],
-                    "Activities": [
-                        {
-                            "Name": "Test Activity",
-                            "StatusEnglish": "open"
+                            "StatusId": 0,
+                            "TerrainParkFeatures": 0,
+                            "TerrainParkOnRun": "--",
+                            "Touring": "--",
+                            "TrailIcon": "--",
+                            "TrailSummary": "--",
+                            "UpdateDate": "2025-11-24T15:42:20-0700"
                         }
                     ]
                 }
             ],
-            "CurrentConditions": {
-                "Base": {
-                    "TemperatureC": "5",
-                    "Humidity": "60",
-                    "WindStrengthKph": "10",
-                    "WindDirection": "N",
-                    "PressureMB": "1013",
-                    "Skies": "Clear"
+            "Name": "Stratton",
+            "OperatingStatus": "Open",
+            "ParkingAreasDescription": "--",
+            "ParkingAreasMapUrl": "https://example.invalid",
+            "ParkingAreasReservationLink": "--",
+            "ParkingLotAlerts": [
+                {
+                    "GeneralLots": "0"
                 }
-            },
-            "Forecast": {
-                "OneDay": {
-                    "date": "2025-11-25",
-                    "conditions": "Sunny",
-                    "temp_high_f": "20",
-                    "temp_low_f": "10",
-                    "forecasted_snow_day_in": "0",
-                    "forecasted_snow_night_in": "0"
+            ],
+            "ParkingLots": [
+                {
+                    "Hours": {
+                        "Friday": {
+                            "Close": "9:00 AM",
+                            "Open": "9:00 AM"
+                        },
+                        "Monday": {
+                            "Close": "9:00 AM",
+                            "Open": "9:00 AM"
+                        },
+                        "Saturday": {
+                            "Close": "9:00 AM",
+                            "Open": "9:00 AM"
+                        },
+                        "Sunday": {
+                            "Close": "9:00 AM",
+                            "Open": "9:00 AM"
+                        },
+                        "Thursday": {
+                            "Close": "9:00 AM",
+                            "Open": "9:00 AM"
+                        },
+                        "Tuesday": {
+                            "Close": "9:00 AM",
+                            "Open": "9:00 AM"
+                        },
+                        "Wednesday": {
+                            "Close": "9:00 AM",
+                            "Open": "9:00 AM"
+                        }
+                    },
+                    "Lat": 0,
+                    "Lng": 0,
+                    "Name": "Sample",
+                    "NumberOfSpots": 0,
+                    "SanityID": "--"
                 }
+            ],
+            "Roads": [
+                {
+                    "ChainsRequired": "--",
+                    "Name": "Sample",
+                    "Status": "Open",
+                    "StatusEnglish": "open",
+                    "Summary": "--"
+                }
+            ],
+            "SnowReport": {
+                "AdditionalText": "Sample text",
+                "Alert": "Sample text",
+                "AnnualAverageSnowfallCm": "0",
+                "AnnualAverageSnowfallIn": "0",
+                "ApiMetrics": [
+                    {
+                        "Imperial": "0",
+                        "Label": "Sample",
+                        "LabelFrench": "Sample",
+                        "LastUpdate": "2025-11-24T15:42:20-0700",
+                        "Location": "--",
+                        "Metric": "0",
+                        "Name": "Sample",
+                        "Type": "--"
+                    }
+                ],
+                "BaseArea": {
+                    "BaseCm": "0",
+                    "BaseIn": "0",
+                    "Last24HoursCm": "0",
+                    "Last24HoursIn": "0",
+                    "Last48HoursCm": "0",
+                    "Last48HoursIn": "0",
+                    "Last72HoursCm": "0",
+                    "Last72HoursIn": "0",
+                    "Last7DaysCm": "0",
+                    "Last7DaysIn": "0",
+                    "Name": "BaseArea",
+                    "SinceLiftsClosedCm": "0",
+                    "SinceLiftsClosedIn": "0"
+                },
+                "BaseConditions": "Machine Groomed",
+                "GroomedTrails": 0,
+                "GroomingActive": "false",
+                "LastUpdate": "2025-11-24T15:42:20-0700",
+                "LastUpdatedLift": {
+                    "Aerial Tram": "--",
+                    "American Express": "--",
+                    "Ballhooter": "--",
+                    "Basin Express": "--",
+                    "Carpenter Express": "--",
+                    "Chair 1": "--",
+                    "Chair 5": "--",
+                    "Discovery": "--",
+                    "Explorer Express": "--",
+                    "Gondola": "--",
+                    "Great Escape Quad": "--",
+                    "Heaven's Gate Quad": "--",
+                    "High 5 Express": "--",
+                    "Link": "https://example.invalid",
+                    "Lowell Thomas Express": "--",
+                    "MC 16": "--",
+                    "Mt. Rainier Scenic Gondola": "--",
+                    "Olympia Express": "--",
+                    "Open-Air Gondola": "--",
+                    "Panorama Upper": "--",
+                    "Pika Place Carpet ": "--",
+                    "Powderhorn II": "--",
+                    "Public Carpet": "--",
+                    "Steamboat Gondola": "--",
+                    "Sterling Express": "--",
+                    "Summit Express": "--",
+                    "T\u00e9l\u00e9cabine Casino Express": "--",
+                    "Weider Express": "--",
+                    "Western Express": "--"
+                },
+                "LiftNotification": "--",
+                "MidMountainArea": {
+                    "BaseCm": "0",
+                    "BaseIn": "0",
+                    "Last24HoursCm": "0",
+                    "Last24HoursIn": "0",
+                    "Last48HoursCm": "0",
+                    "Last48HoursIn": "0",
+                    "Last72HoursCm": "0",
+                    "Last72HoursIn": "0",
+                    "Last7DaysCm": "0",
+                    "Last7DaysIn": "0",
+                    "Name": "MidMountainArea",
+                    "SinceLiftsClosedCm": "0",
+                    "SinceLiftsClosedIn": "0"
+                },
+                "News": "Sample text",
+                "OpenHalfpipes": 0,
+                "OpenNightParks": 0,
+                "OpenNightTrails": 0,
+                "OpenTerrainAcres": "0",
+                "OpenTerrainHectares": "0",
+                "Report": "Sample report",
+                "SafetyReport": "Sample text",
+                "SafetyReportFrench": "Sample text",
+                "SeasonTotalCm": "0",
+                "SeasonTotalIn": "0",
+                "SecondarySeasonTotalCm": "0",
+                "SecondarySeasonTotalIn": "0",
+                "SnowBaseRangeCM": "0",
+                "SnowBaseRangeIn": "0",
+                "SnowMakingActive": "false",
+                "Station4": {
+                    "BaseCm": "0",
+                    "BaseIn": "0",
+                    "Last24HoursCm": "0",
+                    "Last24HoursIn": "0",
+                    "Last48HoursCm": "0",
+                    "Last48HoursIn": "0",
+                    "Last72HoursCm": "0",
+                    "Last72HoursIn": "0",
+                    "Last7DaysCm": "0",
+                    "Last7DaysIn": "0",
+                    "Name": "Station4",
+                    "SinceLiftsClosedCm": "0",
+                    "SinceLiftsClosedIn": "0"
+                },
+                "Station5": {
+                    "BaseCm": "0",
+                    "BaseIn": "0",
+                    "Last24HoursCm": "0",
+                    "Last24HoursIn": "0",
+                    "Last48HoursCm": "0",
+                    "Last48HoursIn": "0",
+                    "Last72HoursCm": "0",
+                    "Last72HoursIn": "0",
+                    "Last7DaysCm": "0",
+                    "Last7DaysIn": "0",
+                    "Name": "Station5",
+                    "SinceLiftsClosedCm": "0",
+                    "SinceLiftsClosedIn": "0"
+                },
+                "Station6": {
+                    "BaseCm": "0",
+                    "BaseIn": "0",
+                    "Last24HoursCm": "0",
+                    "Last24HoursIn": "0",
+                    "Last48HoursCm": "0",
+                    "Last48HoursIn": "0",
+                    "Last72HoursCm": "0",
+                    "Last72HoursIn": "0",
+                    "Last7DaysCm": "0",
+                    "Last7DaysIn": "0",
+                    "Name": "Station6",
+                    "SinceLiftsClosedCm": "0",
+                    "SinceLiftsClosedIn": "0"
+                },
+                "StormRadar": "--",
+                "StormRadarButtonText": "--",
+                "StormTotalCM": "0",
+                "StormTotalIn": "0",
+                "SummitArea": {
+                    "BaseCm": "0",
+                    "BaseIn": "0",
+                    "Last24HoursCm": "0",
+                    "Last24HoursIn": "0",
+                    "Last48HoursCm": "0",
+                    "Last48HoursIn": "0",
+                    "Last72HoursCm": "0",
+                    "Last72HoursIn": "0",
+                    "Last7DaysCm": "0",
+                    "Last7DaysIn": "0",
+                    "Name": "SummitArea",
+                    "SinceLiftsClosedCm": "0",
+                    "SinceLiftsClosedIn": "0"
+                },
+                "TotalActivities": 0,
+                "TotalHalfpipes": 0,
+                "TotalLifts": 0,
+                "TotalNightParks": 0,
+                "TotalNightTrails": 0,
+                "TotalOpenActivities": 0,
+                "TotalOpenLifts": 0,
+                "TotalOpenParks": 0,
+                "TotalOpenTrails": 0,
+                "TotalParkFeatures": 0,
+                "TotalParks": 0,
+                "TotalTerrainAcres": "0",
+                "TotalTerrainHectares": "0",
+                "TotalTrails": 0,
+                "TotalTrailsMakingSnow": 0
             },
             "stats": {
                 "updates_today": 1,

@@ -7,18 +7,41 @@ import contextlib
 from datetime import datetime, timedelta
 import json
 import logging
+from pathlib import Path
 
 import aiohttp
 
+from homeassistant.components.frontend import add_extra_js_url
+from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
-from .const import DEFAULT_SCAN_INTERVAL, DOMAIN, FEED_URL
+from .const import DEFAULT_SCAN_INTERVAL, DOMAIN, FEED_URL, ICON_JS_URL, ICON_URL
+from .entity_area import cleanup_removed_mountains, get_mountain_area_names
 
-PLATFORMS = ["sensor", "weather"]
+PLATFORMS = ["sensor", "weather", "image", "geo_location", "camera"]
+_PENDING_AREA_CLEANUP = "_pending_area_cleanup"
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def _configured_mountains(entry: ConfigEntry) -> list[str]:
+    """Return mountains selected in options, falling back to initial setup."""
+    mountains = entry.options.get("mountains", entry.data.get("mountains", []))
+    if isinstance(mountains, str):
+        return [mountains]
+    return list(mountains or [])
+
+
+def _mountain_area_names(
+    feed: dict | None, mountains: list[str]
+) -> dict[str, set[str]]:
+    """Build generated area names for the selected mountains."""
+    return {
+        mountain: get_mountain_area_names(feed or {}, mountain)
+        for mountain in mountains
+    }
 
 
 class MtnPowderCoordinator(DataUpdateCoordinator):
@@ -121,6 +144,16 @@ class MtnPowderCoordinator(DataUpdateCoordinator):
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     """Set up the MtnPowder integration."""
     hass.data.setdefault(DOMAIN, {})
+    await hass.http.async_register_static_paths(
+        [
+            StaticPathConfig(
+                ICON_URL,
+                str(Path(__file__).parent / "icons"),
+                cache_headers=False,
+            )
+        ]
+    )
+    add_extra_js_url(hass, ICON_JS_URL)
     return True
 
 
@@ -131,23 +164,77 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # create coordinator per config entry and store by entry_id
     coordinator = MtnPowderCoordinator(hass, entry)
     await coordinator.async_config_entry_first_refresh()
+    hass.data[DOMAIN].setdefault(_PENDING_AREA_CLEANUP, {}).pop(entry.entry_id, None)
     hass.data[DOMAIN][entry.entry_id] = {
         "coordinator": coordinator,
         "title": entry.title,
+        "mountains": _configured_mountains(entry),
     }
 
+    entry.async_on_unload(entry.add_update_listener(async_update_listener))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
+
+
+async def async_update_listener(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Reload after options change and clean up areas for removed mountains."""
+    entry_data = hass.data.get(DOMAIN, {}).get(entry.entry_id, {})
+    old_mountains = set(entry_data.get("mountains", []))
+    new_mountains = set(_configured_mountains(entry))
+    removed_mountains = old_mountains - new_mountains
+    if old_mountains == new_mountains:
+        return
+
+    coordinator = entry_data.get("coordinator")
+    feed = coordinator.data if coordinator else None
+    mountain_area_names = _mountain_area_names(feed, list(removed_mountains))
+
+    if await hass.config_entries.async_reload(entry.entry_id) and removed_mountains:
+        cleanup_removed_mountains(hass, entry.entry_id, mountain_area_names)
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Remove areas associated with the integration's selected mountains."""
+    domain_data = hass.data.get(DOMAIN, {})
+    entry_data = domain_data.get(entry.entry_id)
+    pending_area_cleanup = domain_data.get(_PENDING_AREA_CLEANUP, {})
+    mountain_area_names = pending_area_cleanup.pop(entry.entry_id, None)
+
+    if entry_data:
+        coordinator = entry_data.get("coordinator")
+        mountain_area_names = _mountain_area_names(
+            coordinator.data if coordinator else None,
+            entry_data.get("mountains", _configured_mountains(entry)),
+        )
+    elif mountain_area_names is None:
+        mountain_area_names = {
+            mountain: set() for mountain in _configured_mountains(entry)
+        }
+
+    if mountain_area_names:
+        cleanup_removed_mountains(
+            hass,
+            entry.entry_id,
+            mountain_area_names,
+            removing_config_entry=True,
+        )
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok:
-        # cleanup coordinator for this entry
-        entry_data = hass.data.get(DOMAIN, {}).pop(entry.entry_id, None)
+        domain_data = hass.data.get(DOMAIN, {})
+        entry_data = domain_data.get(entry.entry_id)
         if entry_data:
-            coord = entry_data.get("coordinator")
+            coordinator = entry_data.get("coordinator")
+            domain_data.setdefault(_PENDING_AREA_CLEANUP, {})[entry.entry_id] = (
+                _mountain_area_names(
+                    coordinator.data if coordinator else None,
+                    entry_data.get("mountains", []),
+                )
+            )
+            domain_data.pop(entry.entry_id)
             with contextlib.suppress(Exception):
-                await coord.session.close()
+                await coordinator.session.close()
     return unload_ok

@@ -1,6 +1,8 @@
 # Alterra/MtnPowder Home Assistant Integration
 
-This Home Assistant custom integration provides comprehensive monitoring for Alterra ski resorts by reading data from the MtnPowder feed (https://mtnpowder.com/feed/). It creates sensors and weather entities to track resort conditions, snow reports, trail status, and weather forecasts.
+This Home Assistant custom integration provides comprehensive monitoring for Alterra ski resorts by reading data from the MtnPowder feed (https://mtnpowder.com/feed/). It creates sensors, weather entities, image entities, geolocation entities, and YouTube thumbnail cameras for resort conditions, maps, parking locations, snow reports, trail status, and weather forecasts.
+
+Home Assistant 2026.3 or newer is required for the integration's bundled brand images. This release requires Python 3.14.2 or newer; the development container uses Python 3.14.
 
 ## Features
 
@@ -21,19 +23,27 @@ The integration creates multiple sensors for each selected resort:
 - **Trail Counts**: Open/Total trails for each mountain area (e.g., Glades, Learning Areas, Lower Mountain, etc.)
 
 #### Individual Trails
-- **Trail Status**: Open/Closed status for each named trail
+- **Trail Status**: Open/Closed status for each named trail, using difficulty- and status-specific custom icons across views
 - **Trail Details**: Difficulty, snowmaking, grooming, night skiing, moguls, glades, etc.
 
 #### Lifts
-- **Lift Status**: Operational status for each lift
+- **Lift Status**: Operational status for each lift, with custom chairlift/gondola icons and status marks
 - **Lift Details**: Type, capacity, hours, wait times
 
+Trail, lift, and activity icons are registered with the Home Assistant frontend automatically; no dashboard resource setup is needed. Trail icons show a centered difficulty symbol in its difficulty color, while lift and activity icons use category colors. Closed trails, lifts, and activities display a red X.
+
 #### Activities
-- **Activity Status**: Open/Closed status for resort activities (golf, hiking, mountain biking, etc.)
+- **Activity Status**: Open/Closed status for resort activities, with category-specific custom icons and a red X when closed
 
 #### Update Tracking
 - **Updates Today**: Count of successful data updates per day
 - **No Updates Today**: Count of times data was unchanged per day
+
+#### Home Assistant Areas
+- Mountain-area sensors, trails, lifts, activities, and weather entities are assigned to areas named `<Mountain> <Area>`. Existing manual area assignments are preserved.
+- Use the integration's **Configure** option to add or remove monitored mountains. Removing a mountain removes its entities and deletes its generated areas only when no entities or devices remain assigned. Removing the integration entry also cleans up its generated areas.
+- Map thumbnails, direct image maps, and parking maps are exposed as image entities. Parking lots with valid latitude/longitude pairs are exposed as geolocation entities.
+- YouTube camera entities show the video thumbnail and include the YouTube URL as an attribute. Camera names matching a mountain area are assigned to that Home Assistant area.
 
 ### Weather Entities
 For each resort, weather entities are created for the areas at each resort.  For example, at Strattion, these areas would be:
@@ -49,14 +59,14 @@ For each resort, weather entities are created for the areas at each resort.  For
 - **Wind Speed & Direction**: Wind speed in km/h and bearing
 - **Pressure**: Atmospheric pressure in mbar
 - **Weather Condition**: Mapped to Home Assistant conditions (sunny, cloudy, snowy, etc.)
-- **Dew Point**: Dew point temperature
-- **Wind Chill**: Wind chill temperature
+- **Dew Point, Wind Chill, Gusts, and UV Index**: Exposed through Home Assistant's weather properties when available
+- **Feed Details**: Original current-condition values and the complete forecast, including day and night forecast text, are available as entity attributes
 
 #### Weather Forecast
-- **5-Day Forecast**: Twice-daily forecasts (daytime/nighttime) for 5 days
+- **5-Day Forecast**: Daily forecasts for 5 days
 - **Temperature**: High/low temperatures
 - **Conditions**: Weather conditions for each period
-- **Precipitation**: Snowfall amounts converted to mm
+- **Wind and Snow**: Average wind speed and direction, plus total/day/night snowfall in the feed's cm/in units; snowfall is also exposed as precipitation in mm
 
 ## Supported Resorts
 

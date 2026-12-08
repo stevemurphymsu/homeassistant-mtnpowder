@@ -3,11 +3,18 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timedelta
+from datetime import datetime
+from typing import Any
 
 from homeassistant.components.weather import WeatherEntity
+from homeassistant.components.weather.const import WeatherEntityFeature
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import UnitOfPressure, UnitOfSpeed, UnitOfTemperature
+from homeassistant.const import (
+    UnitOfLength,
+    UnitOfPressure,
+    UnitOfSpeed,
+    UnitOfTemperature,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import (
     CoordinatorEntity,
@@ -15,6 +22,7 @@ from homeassistant.helpers.update_coordinator import (
 )
 
 from .const import DOMAIN
+from .entity_area import assign_entity_to_area
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -46,17 +54,50 @@ def _map_condition(condition: str) -> str | None:
     """Map API condition to HA condition."""
     mapping = {
         "clear": "sunny",
+        "mostly clear": "sunny",
+        "mostly sunny": "sunny",
+        "sunny": "sunny",
         "cloudy": "cloudy",
         "fog": "fog",
         "hail": "hail",
         "lightning": "lightning",
+        "lightning rain": "lightning-rainy",
+        "rain": "rainy",
         "rainy": "rainy",
+        "rain snow": "snowy-rainy",
+        "snow and rain": "snowy-rainy",
+        "snow": "snowy",
         "snowy": "snowy",
+        "snow showers": "snowy",
+        "snow wind": "snowy",
         "windy": "windy",
-        "partly cloudy": "partly-cloudy",
-        # Add more if needed
+        "mostly cloudy": "partlycloudy",
+        "partly cloudy": "partlycloudy",
     }
-    return mapping.get(condition.lower(), "sunny")
+    return mapping.get(condition.lower().replace("_", " ").strip())
+
+
+def _snow_to_millimeters(
+    amount: str | int | float | None, millimeters_per_unit: float = 25.4
+) -> float | None:
+    """Convert a feed snow amount to millimeters."""
+    if amount is None or amount == "--":
+        return None
+    try:
+        snow_amount = float(str(amount).split("-", maxsplit=1)[0])
+    except ValueError:
+        return None
+    return snow_amount * millimeters_per_unit
+
+
+def _number_from_feed(value: Any) -> float | None:
+    """Parse a numeric feed value, treating the feed's empty marker as unavailable."""
+    if value is None or value == "--":
+        return None
+    try:
+        return float(value)
+    except TypeError, ValueError:
+        return None
 
 
 async def async_setup_entry(
@@ -70,7 +111,7 @@ async def async_setup_entry(
         return
 
     coordinator = entry_data.get("coordinator")
-    mountains = entry.data.get("mountains")
+    mountains = entry_data.get("mountains", entry.data.get("mountains"))
 
     if mountains:
         weather_entities = []
@@ -88,6 +129,9 @@ async def async_setup_entry(
 class MtnPowderWeather(CoordinatorEntity, WeatherEntity):
     """Weather entity for MtnPowder areas."""
 
+    _attr_supported_features = WeatherEntityFeature.FORECAST_DAILY
+    _attr_native_precipitation_unit = UnitOfLength.MILLIMETERS
+
     def __init__(
         self, coordinator: DataUpdateCoordinator, mountain: str, area: str
     ) -> None:
@@ -95,7 +139,7 @@ class MtnPowderWeather(CoordinatorEntity, WeatherEntity):
         super().__init__(coordinator)
         self._mountain = mountain
         self._area = area
-        self._attr_name = f"{mountain} {area} Weather"
+        self._attr_name = "Weather"
         self.unique_id = f"{mountain}_{area}_weather"
         self._attr_extra_state_attributes = {}
 
@@ -104,25 +148,26 @@ class MtnPowderWeather(CoordinatorEntity, WeatherEntity):
         """Return if the entity is available."""
         return self.coordinator.data is not None
 
+    def _current_area_data(self) -> dict[str, Any]:
+        """Return this entity's current weather data from the coordinator."""
+        if not self.coordinator.data:
+            return {}
+        resort = next(
+            (
+                item
+                for item in self.coordinator.data.get("Resorts", [])
+                if item.get("Name") == self._mountain
+            ),
+            None,
+        )
+        if resort is None:
+            return {}
+        return resort.get("CurrentConditions", {}).get(self._area, {})
+
     @property
     def native_temperature(self):
         """Return the temperature."""
-        resort = next(
-            item
-            for item in self.coordinator.data["Resorts"]
-            if item["Name"] == self._mountain
-        )
-        if resort:
-            current_conditions = resort.get("CurrentConditions", {})
-            area_data = current_conditions.get(self._area)
-            if area_data:
-                temp_c = area_data.get("TemperatureC")
-                if temp_c and temp_c != "--":
-                    try:
-                        return float(temp_c)
-                    except ValueError:
-                        pass
-        return None
+        return _number_from_feed(self._current_area_data().get("TemperatureC"))
 
     @property
     def native_temperature_unit(self):
@@ -132,42 +177,12 @@ class MtnPowderWeather(CoordinatorEntity, WeatherEntity):
     @property
     def humidity(self):
         """Return the humidity."""
-        resort = next(
-            item
-            for item in self.coordinator.data["Resorts"]
-            if item["Name"] == self._mountain
-        )
-        if resort:
-            current_conditions = resort.get("CurrentConditions", {})
-            area_data = current_conditions.get(self._area)
-            if area_data:
-                humidity = area_data.get("Humidity")
-                if humidity and humidity != "--":
-                    try:
-                        return int(humidity)
-                    except ValueError:
-                        pass
-        return None
+        return _number_from_feed(self._current_area_data().get("Humidity"))
 
     @property
     def native_wind_speed(self):
         """Return the wind speed."""
-        resort = next(
-            item
-            for item in self.coordinator.data["Resorts"]
-            if item["Name"] == self._mountain
-        )
-        if resort:
-            current_conditions = resort.get("CurrentConditions", {})
-            area_data = current_conditions.get(self._area)
-            if area_data:
-                wind_kph = area_data.get("WindStrengthKph")
-                if wind_kph and wind_kph != "--":
-                    try:
-                        return float(wind_kph)
-                    except ValueError:
-                        pass
-        return None
+        return _number_from_feed(self._current_area_data().get("WindStrengthKph"))
 
     @property
     def native_wind_speed_unit(self):
@@ -177,39 +192,13 @@ class MtnPowderWeather(CoordinatorEntity, WeatherEntity):
     @property
     def wind_bearing(self):
         """Return the wind bearing."""
-        resort = next(
-            item
-            for item in self.coordinator.data["Resorts"]
-            if item["Name"] == self._mountain
-        )
-        if resort:
-            current_conditions = resort.get("CurrentConditions", {})
-            area_data = current_conditions.get(self._area)
-            if area_data:
-                direction = area_data.get("WindDirection")
-                if direction:
-                    return _direction_to_bearing(direction)
-        return None
+        direction = self._current_area_data().get("WindDirection")
+        return _direction_to_bearing(direction) if direction else None
 
     @property
     def native_pressure(self):
         """Return the pressure."""
-        resort = next(
-            item
-            for item in self.coordinator.data["Resorts"]
-            if item["Name"] == self._mountain
-        )
-        if resort:
-            current_conditions = resort.get("CurrentConditions", {})
-            area_data = current_conditions.get(self._area)
-            if area_data:
-                pressure_mb = area_data.get("PressureMB")
-                if pressure_mb and pressure_mb != "--":
-                    try:
-                        return float(pressure_mb)
-                    except ValueError:
-                        pass
-        return None
+        return _number_from_feed(self._current_area_data().get("PressureMB"))
 
     @property
     def native_pressure_unit(self):
@@ -217,24 +206,32 @@ class MtnPowderWeather(CoordinatorEntity, WeatherEntity):
         return UnitOfPressure.MBAR
 
     @property
-    def condition(self):
-        """Return the weather condition."""
-        resort = next(
-            item
-            for item in self.coordinator.data["Resorts"]
-            if item["Name"] == self._mountain
-        )
-        if resort:
-            current_conditions = resort.get("CurrentConditions", {})
-            area_data = current_conditions.get(self._area)
-            if area_data:
-                api_condition = area_data.get("Skies")
-                if api_condition:
-                    return _map_condition(api_condition)
-        return None
+    def native_dew_point(self):
+        """Return the dew point temperature."""
+        return _number_from_feed(self._current_area_data().get("DewPointC"))
 
     @property
-    def forecast(self):
+    def native_apparent_temperature(self):
+        """Return the feed's wind chill as the apparent temperature."""
+        return _number_from_feed(self._current_area_data().get("WindChillC"))
+
+    @property
+    def native_wind_gust_speed(self):
+        """Return the wind gust speed."""
+        return _number_from_feed(self._current_area_data().get("WindGustsKph"))
+
+    @property
+    def uv_index(self):
+        """Return the UV index."""
+        return _number_from_feed(self._current_area_data().get("UvIndex"))
+
+    @property
+    def condition(self):
+        """Return the weather condition."""
+        api_condition = self._current_area_data().get("Skies")
+        return _map_condition(api_condition) if api_condition else None
+
+    async def async_forecast_daily(self) -> list[dict[str, Any]] | None:
         """Return the forecast."""
         resort = next(
             item
@@ -244,13 +241,8 @@ class MtnPowderWeather(CoordinatorEntity, WeatherEntity):
         if not resort:
             return None
         forecast_data = resort.get("Forecast", {})
-        current_conditions = resort.get("CurrentConditions", {})
-        area_data = current_conditions.get(self._area)
         if not forecast_data:
             return None
-        # Get area's temp high/low in F
-        temp_high_f_area = area_data.get("TemperatureHighF")
-        temp_low_f_area = area_data.get("TemperatureLowF")
         forecasts = []
         day_keys = ["OneDay", "TwoDay", "ThreeDay", "FourDay", "FiveDay"]
         for day_key in day_keys:
@@ -261,105 +253,113 @@ class MtnPowderWeather(CoordinatorEntity, WeatherEntity):
             if not date_str:
                 continue
             try:
-                date = datetime.fromisoformat(date_str)
+                forecast_datetime = datetime.fromisoformat(
+                    f"{date_str}T12:00:00+00:00"
+                ).isoformat()
             except ValueError:
                 continue
             condition = _map_condition(day_data.get("conditions", ""))
-            temp_high = day_data.get("temp_high_f")
-            temp_low = day_data.get("temp_low_f")
-            if temp_high == "--" or temp_low == "--":
+            try:
+                temperature = float(
+                    day_data.get("temp_high_c", day_data.get("temp_high_f"))
+                )
+                temperature_low = float(
+                    day_data.get("temp_low_c", day_data.get("temp_low_f"))
+                )
+                if day_data.get("temp_high_c") is None:
+                    temperature = (temperature - 32) * 5 / 9
+                if day_data.get("temp_low_c") is None:
+                    temperature_low = (temperature_low - 32) * 5 / 9
+            except KeyError, TypeError, ValueError:
                 continue
-            try:
-                if day_key == "OneDay" and temp_high_f_area is not None:
-                    temp_high_f = temp_high_f_area
-                    temp_low_f = temp_low_f_area
-                else:
-                    temp_high_f = float(temp_high)
-                    temp_low_f = float(temp_low)
-            except ValueError:
-                continue
-            # Daytime forecast
-            snow_day = day_data.get("forecasted_snow_day_in", "0")
-            if "-" in snow_day:
-                snow_day = snow_day.split("-")[0]
-            try:
-                precip_day = float(snow_day) * 25.4 if snow_day != "0" else 0.0
-            except ValueError:
-                precip_day = 0.0
-            daytime_forecast = {
-                "datetime": date.replace(hour=12, minute=0, second=0, microsecond=0),
+
+            forecast = {
+                "datetime": forecast_datetime,
                 "condition": condition,
-                "temperature": temp_high_f,
-                "templow": temp_low_f,
-                "precipitation": precip_day,
+                "native_temperature": temperature,
+                "native_templow": temperature_low,
+                "feed_data": day_data,
             }
-            forecasts.append(daytime_forecast)
-            # Nighttime forecast
-            snow_night = day_data.get("forecasted_snow_night_in", "0")
-            if "-" in snow_night:
-                snow_night = snow_night.split("-")[0]
-            try:
-                precip_night = float(snow_night) * 25.4 if snow_night != "0" else 0.0
-            except ValueError:
-                precip_night = 0.0
-            nighttime_forecast = {
-                "datetime": (date + timedelta(days=1)).replace(
-                    hour=0, minute=0, second=0, microsecond=0
-                ),
-                "condition": condition,
-                "temperature": temp_low_f,
-                "templow": temp_low_f,
-                "precipitation": precip_night,
-            }
-            forecasts.append(nighttime_forecast)
+            wind_data = day_data.get("avewind")
+            if isinstance(wind_data, dict):
+                wind_speed = _number_from_feed(wind_data.get("kph"))
+                if wind_speed is not None:
+                    forecast["native_wind_speed"] = wind_speed
+                wind_direction = wind_data.get("dir")
+                if isinstance(wind_direction, str) and wind_direction != "--":
+                    forecast["wind_direction"] = wind_direction
+                    if (bearing := _direction_to_bearing(wind_direction)) is not None:
+                        forecast["wind_bearing"] = bearing
+            if day_key == "OneDay":
+                if day_comments := forecast_data.get("DayComments"):
+                    forecast["day_comments"] = day_comments
+                if night_comments := forecast_data.get("NightComments"):
+                    forecast["night_comments"] = night_comments
+            for snow_key in (
+                "forecasted_snow_in",
+                "forecasted_snow_cm",
+                "forecasted_snow_day_in",
+                "forecasted_snow_day_cm",
+                "forecasted_snow_night_in",
+                "forecasted_snow_night_cm",
+            ):
+                if snow_key in day_data:
+                    forecast[snow_key] = day_data[snow_key]
+            snow_day = _snow_to_millimeters(day_data.get("forecasted_snow_day_in"))
+            if snow_day is None:
+                snow_day = _snow_to_millimeters(
+                    day_data.get("forecasted_snow_day_cm"), 10
+                )
+            snow_night = _snow_to_millimeters(day_data.get("forecasted_snow_night_in"))
+            if snow_night is None:
+                snow_night = _snow_to_millimeters(
+                    day_data.get("forecasted_snow_night_cm"), 10
+                )
+            if snow_day is not None or snow_night is not None:
+                forecast["native_precipitation"] = round(
+                    (snow_day or 0) + (snow_night or 0), 2
+                )
+            else:
+                total_snow = _snow_to_millimeters(day_data.get("forecasted_snow_in"))
+                if total_snow is None:
+                    total_snow = _snow_to_millimeters(
+                        day_data.get("forecasted_snow_cm"), 10
+                    )
+                if total_snow is not None:
+                    forecast["native_precipitation"] = round(total_snow, 2)
+            forecasts.append(forecast)
         return forecasts
 
     async def async_added_to_hass(self):
         """Handle entity being added to hass."""
         await super().async_added_to_hass()
+        if self.entity_id is not None:
+            assign_entity_to_area(
+                self.hass,
+                self.entity_id,
+                self._mountain,
+                self._area,
+            )
         if not self.coordinator.data:
             return
         self._handle_coordinator_update()
 
     def _handle_coordinator_update(self) -> None:
         """Handle coordinator update."""
+        area_data = self._current_area_data()
         resort = next(
-            item
-            for item in self.coordinator.data["Resorts"]
-            if item["Name"] == self._mountain
+            (
+                item
+                for item in self.coordinator.data.get("Resorts", [])
+                if item.get("Name") == self._mountain
+            ),
+            None,
         )
-        if resort:
-            current_conditions = resort.get("CurrentConditions", {})
-            area_data = current_conditions.get(self._area)
-            if area_data:
-                self._attr_extra_state_attributes = {
-                    k: v
-                    for k, v in area_data.items()
-                    if k
-                    not in (
-                        "Name",
-                        "Icon",
-                        "IconFADefault",
-                        "TemperatureF",
-                        "TemperatureC",
-                        "TemperatureLowF",
-                        "TemperatureHighF",
-                        "TemperatureLowC",
-                        "TemperatureHighC",
-                        "PressureIN",
-                        "PressureMB",
-                        "WindDirection",
-                        "WindStrengthMph",
-                        "WindStrengthKph",
-                        "HumidityC",
-                        "HumidityF",
-                        "DewPointC",
-                        "DewPointF",
-                        "Conditions",
-                    )
-                }
-            else:
-                self._attr_extra_state_attributes = {}
-        else:
-            self._attr_extra_state_attributes = {}
+        forecast_data = resort.get("Forecast", {}) if resort else {}
+        self._attr_extra_state_attributes = {
+            **area_data,
+            "feed_forecast": forecast_data,
+            "forecast_day_comments": forecast_data.get("DayComments"),
+            "forecast_night_comments": forecast_data.get("NightComments"),
+        }
         self.async_write_ha_state()

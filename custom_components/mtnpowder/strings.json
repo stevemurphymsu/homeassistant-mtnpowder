@@ -13,6 +13,22 @@
       }
     },
     "error": {},
-    "abort": {}
+    "abort": {
+      "single_instance_allowed": "Only one MtnPowder integration entry is allowed. Use Configure to change monitored mountains."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "MtnPowder",
+        "description": "Select the mountains you want to monitor.",
+        "data": {
+          "mountains": "Mountains"
+        },
+        "data_description": {
+          "mountains": "Choose one or more mountains from the available resorts."
+        }
+      }
+    }
   }
 }
