@@ -15,6 +15,7 @@ from homeassistant.components.frontend import add_extra_js_url
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .const import DEFAULT_SCAN_INTERVAL, DOMAIN, FEED_URL, ICON_JS_URL, ICON_URL
@@ -24,6 +25,8 @@ PLATFORMS = ["sensor", "weather", "image", "geo_location", "camera"]
 _PENDING_AREA_CLEANUP = "_pending_area_cleanup"
 
 _LOGGER = logging.getLogger(__name__)
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 def _configured_mountains(entry: ConfigEntry) -> list[str]:
