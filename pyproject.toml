@@ -8,7 +8,7 @@ version = "1.0.1"
 description = "Home Assistant integration for Alterra/MtnPowder ski resorts"
 readme = "README.md"
 license = {file = "LICENSE"}
-requires-python = ">=3.14.2"
+requires-python = ">=3.13.18"
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: End Users/Desktop",
@@ -34,16 +34,19 @@ packages = ["custom_components.mtnpowder"]
 
 [tool.black]
 line-length = 88
-target-version = ['py314']
+target-version = ['py313']
 
 [tool.isort]
 profile = "black"
 multi_line_output = 3
 
 [tool.mypy]
-python_version = "3.14"
+python_version = "3.13"
 ignore_missing_imports = true
 follow_imports = "silent"
 strict_optional = true
 warn_redundant_casts = true
 warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

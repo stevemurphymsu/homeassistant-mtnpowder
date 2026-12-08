@@ -9,5 +9,5 @@ homeassistant:
 logger:
   default: info
   logs:
-    custom_components.askey-lte: debug
+    custom_components.mtnpowder: debug
 
